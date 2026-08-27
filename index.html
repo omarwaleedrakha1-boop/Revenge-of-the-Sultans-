@@ -35,7 +35,7 @@
 
         .container {
             width: 100%;
-            max-width: 900px;
+            max-width: 950px;
         }
 
         header {
@@ -112,9 +112,38 @@
             gap: 10px;
         }
 
+        /* زراير التخفيض السريعة */
+        .discount-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .disc-btn {
+            flex: 1;
+            min-width: 70px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--bg-color);
+            color: #94a3b8;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+            transition: all 0.2s ease;
+
+        }
+
+        .disc-btn.active, .disc-btn:active {
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+            color: var(--accent-color);
+        }
+
         .grid-inputs {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 15px;
             margin-bottom: 20px;
         }
@@ -124,10 +153,19 @@
             flex-direction: column;
         }
 
-        .input-group label {
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 0.85rem;
             margin-bottom: 8px;
             color: #94a3b8;
+        }
+
+        .res-img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
         }
 
         input {
@@ -176,13 +214,20 @@
         .result-row {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
+            align-items: center;
+            padding: 10px 0;
             border-bottom: 1px dashed var(--shadow-light);
             font-size: 0.95rem;
         }
 
         .result-row:last-child {
             border-bottom: none;
+        }
+
+        .res-val {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .highlight {
@@ -283,7 +328,7 @@
     <div class="container">
         <header>
             <h1>حاسبة انتقام السلاطين</h1>
-            <p>احسب تساريعك ومواردك على المظبوط ومن غير تحوير</p>
+            <p>احسب تساريعك ومواردك والنيزك للمدرعين بالملّي ومن غير لخبطة</p>
         </header>
 
         <div class="nav-tabs">
@@ -296,66 +341,156 @@
         </div>
 
         <div id="main" class="page-content active">
+            
             <div class="card">
-                <h2><i class="fa-solid fa-helmet-safety"></i> 1. حاسبة التدريب وحدث التهاني</h2>
+                <h2><i class="fa-solid fa-helmet-safety"></i> 1. حاسبة وقت التدريب والموارد</h2>
+                
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label class="input-label">اختارات نسبة الخصم (اختر زرار أو اكتب براحتك):</label>
+                    <div class="discount-presets">
+                        <button class="disc-btn" onclick="setDiscount(0, this)">0%</button>
+                        <button class="disc-btn" onclick="setDiscount(10, this)">10%</button>
+                        <button class="disc-btn" onclick="setDiscount(15, this)">15%</button>
+                        <button class="disc-btn active" onclick="setDiscount(20, this)">20%</button>
+                        <button class="disc-btn" onclick="setDiscount(25, this)">25%</button>
+                        <button class="disc-btn" onclick="setDiscount(30, this)">30%</button>
+                    </div>
+                </div>
+
                 <div class="grid-inputs">
                     <div class="input-group">
-                        <label>الوقت الأصلي (بالساعات)</label>
+                        <label class="input-label">نسبة الخصم (%)</label>
+                        <input type="number" id="eventDiscount" placeholder="مثال: 20" value="20" oninput="clearDiscButtons()">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label"><i class="fa-regular fa-clock"></i> الوقت الأصلي (بالساعات)</label>
                         <input type="number" id="baseHours" placeholder="مثال: 100" value="100">
                     </div>
                     <div class="input-group">
-                        <label>خصم الحدث (%)</label>
-                        <input type="number" id="eventDiscount" placeholder="مثال: 20" value="20">
+                        <label class="input-label">
+                            <img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح"> القمح / الأكل
+                        </label>
+                        <input type="number" id="baseWheat" placeholder="0" value="10000000">
                     </div>
                     <div class="input-group">
-                        <label>الأكل المطلوب (من غير خصم)</label>
-                        <input type="number" id="baseFood" placeholder="0" value="10000000">
-                    </div>
-                    <div class="input-group">
-                        <label>الخشب المطلوب (من غير خصم)</label>
+                        <label class="input-label">
+                            <img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب"> الخشب
+                        </label>
                         <input type="number" id="baseWood" placeholder="0" value="10000000">
                     </div>
+                    <div class="input-group">
+                        <label class="input-label">
+                            <img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد"> الحديد
+                        </label>
+                        <input type="number" id="baseIron" placeholder="0" value="2000000">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">
+                            <img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة"> الفضة
+                        </label>
+                        <input type="number" id="baseSilver" placeholder="0" value="500000">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">
+                            <img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور"> البلور
+                        </label>
+                        <input type="number" id="baseCrystal" placeholder="0" value="100000">
+                    </div>
                 </div>
-                <button class="action-btn" onclick="calculateTraining()">احسب الحسبة</button>
+                <button class="action-btn" onclick="calculateTraining()">احسب تكلفة الوقت والموارد</button>
 
                 <div class="result-box">
                     <div class="result-row">
-                        <span>من غير الحدث (الوقت المطلوب):</span>
+                        <span>الوقت الأصلي (من غير حدث):</span>
                         <span class="highlight" id="timeNoEvent">0 يوم و 0 ساعة</span>
                     </div>
                     <div class="result-row">
-                        <span>في حدث التهاني (الوقت المطلوب):</span>
+                        <span>الوقت في حدث التهاني:</span>
                         <span class="highlight" id="timeWithEvent">0 يوم و 0 ساعة</span>
                     </div>
                     <div class="result-row">
-                        <span>وفرت تساريع قد إيه:</span>
+                        <span>توفير التساريع:</span>
                         <span class="saving" id="timeSaved">0 يوم و 0 ساعة</span>
                     </div>
                     <div class="result-row">
-                        <span>الأكل (في الحدث / من غير):</span>
-                        <span id="foodComparison">0 / 0</span>
+                        <span>القمح (في الحدث / الأصلي):</span>
+                        <span class="res-val" id="wheatComparison">
+                            <img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح"> 0 / 0
+                        </span>
                     </div>
                     <div class="result-row">
-                        <span>الخشب (في الحدث / من غير):</span>
-                        <span id="woodComparison">0 / 0</span>
+                        <span>الخشب (في الحدث / الأصلي):</span>
+                        <span class="res-val" id="woodComparison">
+                            <img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب"> 0 / 0
+                        </span>
+                    </div>
+                    <div class="result-row">
+                        <span>الحديد (في الحدث / الأصلي):</span>
+                        <span class="res-val" id="ironComparison">
+                            <img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد"> 0 / 0
+                        </span>
+                    </div>
+                    <div class="result-row">
+                        <span>الفضة (في الحدث / الأصلي):</span>
+                        <span class="res-val" id="silverComparison">
+                            <img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة"> 0 / 0
+                        </span>
+                    </div>
+                    <div class="result-row">
+                        <span>البلور (في الحدث / الأصلي):</span>
+                        <span class="res-val" id="crystalComparison">
+                            <img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور"> 0 / 0
+                        </span>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h2><i class="fa-solid fa-bag-shopping"></i> 2. حاسبة تساريع الشنطة</h2>
+                <h2><i class="fa-solid fa-shield-halved"></i> 2. حاسبة تدريب المدرع والنيزك</h2>
                 <div class="grid-inputs">
-                    <div class="input-group"><label>1 دقيقة</label><input type="number" class="sp-in" data-mins="1" value="0"></div>
-                    <div class="input-group"><label>5 دقائق</label><input type="number" class="sp-in" data-mins="5" value="0"></div>
-                    <div class="input-group"><label>15 دقيقة</label><input type="number" class="sp-in" data-mins="15" value="0"></div>
-                    <div class="input-group"><label>30 دقيقة</label><input type="number" class="sp-in" data-mins="30" value="0"></div>
-                    <div class="input-group"><label>1 ساعة</label><input type="number" class="sp-in" data-mins="60" value="0"></div>
-                    <div class="input-group"><label>3 ساعات</label><input type="number" class="sp-in" data-mins="180" value="0"></div>
-                    <div class="input-group"><label>8 ساعات</label><input type="number" class="sp-in" data-mins="480" value="0"></div>
-                    <div class="input-group"><label>15 ساعة</label><input type="number" class="sp-in" data-mins="900" value="0"></div>
-                    <div class="input-group"><label>1 يوم</label><input type="number" class="sp-in" data-mins="1440" value="0"></div>
-                    <div class="input-group"><label>3 أيام</label><input type="number" class="sp-in" data-mins="4320" value="0"></div>
-                    <div class="input-group"><label>7 أيام</label><input type="number" class="sp-in" data-mins="10080" value="0"></div>
+                    <div class="input-group">
+                        <label class="input-label">عدد الجنود المدرعين المطلوب تدريبهم</label>
+                        <input type="number" id="armoredCount" placeholder="مثال: 5000" value="1000">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">
+                            <img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك"> تكلفة النيزك للجندي الواحد
+                        </label>
+                        <input type="number" id="meteorPerTroop" placeholder="مثال: 2" value="2">
+                    </div>
+                </div>
+                <button class="action-btn" onclick="calculateArmored()">احسب النيزك المطلوب</button>
+
+                <div class="result-box">
+                    <div class="result-row">
+                        <span>إجمالي النيزك المطلوب للمدرعين:</span>
+                        <span class="res-val highlight" id="totalMeteorites">
+                            <img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك"> 0 نيزك
+                        </span>
+                    </div>
+                    <div class="result-row">
+                        <span>النيزك المطلوب لو الخصم يطبّق عليه:</span>
+                        <span class="res-val saving" id="totalMeteoritesEvent">
+                            <img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك"> 0 نيزك
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-bag-shopping"></i> 3. حاسبة تساريع الشنطة</h2>
+                <div class="grid-inputs">
+                    <div class="input-group"><label class="input-label">1 دقيقة</label><input type="number" class="sp-in" data-mins="1" value="0"></div>
+                    <div class="input-group"><label class="input-label">5 دقائق</label><input type="number" class="sp-in" data-mins="5" value="0"></div>
+                    <div class="input-group"><label class="input-label">15 دقيقة</label><input type="number" class="sp-in" data-mins="15" value="0"></div>
+                    <div class="input-group"><label class="input-label">30 دقيقة</label><input type="number" class="sp-in" data-mins="30" value="0"></div>
+                    <div class="input-group"><label class="input-label">1 ساعة</label><input type="number" class="sp-in" data-mins="60" value="0"></div>
+                    <div class="input-group"><label class="input-label">3 ساعات</label><input type="number" class="sp-in" data-mins="180" value="0"></div>
+                    <div class="input-group"><label class="input-label">8 ساعات</label><input type="number" class="sp-in" data-mins="480" value="0"></div>
+                    <div class="input-group"><label class="input-label">15 ساعة</label><input type="number" class="sp-in" data-mins="900" value="0"></div>
+                    <div class="input-group"><label class="input-label">1 يوم</label><input type="number" class="sp-in" data-mins="1440" value="0"></div>
+                    <div class="input-group"><label class="input-label">3 أيام</label><input type="number" class="sp-in" data-mins="4320" value="0"></div>
+                    <div class="input-group"><label class="input-label">7 أيام</label><input type="number" class="sp-in" data-mins="10080" value="0"></div>
                 </div>
                 <button class="action-btn" onclick="calculateBagSpeedups()">جمّع تساريع الشنطة</button>
 
@@ -370,6 +505,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
 
         <div id="developer" class="page-content">
@@ -411,6 +547,20 @@
             btn.classList.add('active');
         }
 
+        function setDiscount(val, btnElement) {
+            document.getElementById('eventDiscount').value = val;
+            document.querySelectorAll('.disc-btn').forEach(b => b.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+            calculateTraining();
+            calculateArmored();
+        }
+
+        function clearDiscButtons() {
+            document.querySelectorAll('.disc-btn').forEach(b => b.classList.remove('active'));
+            calculateTraining();
+            calculateArmored();
+        }
+
         function formatTime(totalHours) {
             const days = Math.floor(totalHours / 24);
             const hours = Math.round(totalHours % 24);
@@ -424,8 +574,12 @@
         function calculateTraining() {
             const baseHours = parseFloat(document.getElementById('baseHours').value) || 0;
             const discount = (parseFloat(document.getElementById('eventDiscount').value) || 0) / 100;
-            const baseFood = parseFloat(document.getElementById('baseFood').value) || 0;
+            
+            const baseWheat = parseFloat(document.getElementById('baseWheat').value) || 0;
             const baseWood = parseFloat(document.getElementById('baseWood').value) || 0;
+            const baseIron = parseFloat(document.getElementById('baseIron').value) || 0;
+            const baseSilver = parseFloat(document.getElementById('baseSilver').value) || 0;
+            const baseCrystal = parseFloat(document.getElementById('baseCrystal').value) || 0;
 
             const timeWithEventHours = baseHours * (1 - discount);
             const savedHours = baseHours - timeWithEventHours;
@@ -434,11 +588,31 @@
             document.getElementById('timeWithEvent').innerText = formatTime(timeWithEventHours);
             document.getElementById('timeSaved').innerText = formatTime(savedHours);
 
-            const foodWithEvent = baseFood * (1 - discount);
-            const woodWithEvent = baseWood * (1 - discount);
+            const wheatImg = `<img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح">`;
+            const woodImg = `<img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب">`;
+            const ironImg = `<img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد">`;
+            const silverImg = `<img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة">`;
+            const crystalImg = `<img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور">`;
 
-            document.getElementById('foodComparison').innerText = `${formatNumber(foodWithEvent)} / ${formatNumber(baseFood)}`;
-            document.getElementById('woodComparison').innerText = `${formatNumber(woodWithEvent)} / ${formatNumber(baseWood)}`;
+            document.getElementById('wheatComparison').innerHTML = `${wheatImg} ${formatNumber(baseWheat * (1 - discount))} / ${formatNumber(baseWheat)}`;
+            document.getElementById('woodComparison').innerHTML = `${woodImg} ${formatNumber(baseWood * (1 - discount))} / ${formatNumber(baseWood)}`;
+            document.getElementById('ironComparison').innerHTML = `${ironImg} ${formatNumber(baseIron * (1 - discount))} / ${formatNumber(baseIron)}`;
+            document.getElementById('silverComparison').innerHTML = `${silverImg} ${formatNumber(baseSilver * (1 - discount))} / ${formatNumber(baseSilver)}`;
+            document.getElementById('crystalComparison').innerHTML = `${crystalImg} ${formatNumber(baseCrystal * (1 - discount))} / ${formatNumber(baseCrystal)}`;
+        }
+
+        function calculateArmored() {
+            const count = parseFloat(document.getElementById('armoredCount').value) || 0;
+            const perTroop = parseFloat(document.getElementById('meteorPerTroop').value) || 0;
+            const discount = (parseFloat(document.getElementById('eventDiscount').value) || 0) / 100;
+
+            const total = count * perTroop;
+            const totalWithEvent = total * (1 - discount);
+
+            const meteorImg = `<img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك">`;
+
+            document.getElementById('totalMeteorites').innerHTML = `${meteorImg} ${formatNumber(total)} نيزك`;
+            document.getElementById('totalMeteoritesEvent').innerHTML = `${meteorImg} ${formatNumber(totalWithEvent)} نيزك`;
         }
 
         function calculateBagSpeedups() {
@@ -462,7 +636,9 @@
             document.getElementById('totalBagDays').innerText = `${decimalDays} يوم`;
         }
 
+        // تشغيل أولي عند تحميل الصفحة
         calculateTraining();
+        calculateArmored();
     </script>
 </body>
 </html>
