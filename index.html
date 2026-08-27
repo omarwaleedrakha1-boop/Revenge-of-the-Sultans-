@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حاسبة انتقام السلاطين الاحترافية | Omar Rekha</title>
+    <!-- خط Cairo وأيقونات FontAwesome -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -347,7 +348,7 @@
                 <h2><i class="fa-solid fa-helmet-safety"></i> 1. تحديد الجيش والحدث والموارد</h2>
                 
                 <div class="input-group" style="margin-bottom: 15px;">
-                    <label class="input-label">نسبة خصم الحدث (اختر زرار أو اكتب براحتك):</label>
+                    <label class="input-label">نسبة خصم الحدث:</label>
                     <div class="discount-presets">
                         <button class="disc-btn" onclick="setDiscount(0, this)">0%</button>
                         <button class="disc-btn" onclick="setDiscount(10, this)">10%</button>
@@ -374,16 +375,16 @@
                     <div class="input-group">
                         <label class="input-label"><i class="fa-solid fa-layer-group"></i> مستوى الجندي (Tier)</label>
                         <select id="troopTier" onchange="onTierOrTypeChange()">
-                            <option value="1">مستوى 1 (T1)</option>
                             <option value="2">مستوى 2 (T2)</option>
-                            <option value="3">مستوى 3 (T3)</option>
-                            <option value="4">مستوى 4 (T4)</option>
                             <option value="5">مستوى 5 (T5)</option>
                             <option value="6">مستوى 6 (T6)</option>
                             <option value="7">مستوى 7 (T7)</option>
                             <option value="8">مستوى 8 (T8)</option>
                             <option value="9">مستوى 9 (T9)</option>
-                            <option value="10">مستوى 10 (T10)</option>
+                            <option value="10_1">T10 - فرعي 1 (جندي المشاة)</option>
+                            <option value="10_2">T10 - فرعي 2 (جندي الحربة)</option>
+                            <option value="10_3">T10 - فرعي 3 (رماح)</option>
+                            <option value="10_4">T10 - فرعي 4 (مدرع نيزك)</option>
                             <option value="11">مستوى 11 (T11)</option>
                             <option value="12" selected>مستوى 12 (T12)</option>
                             <option value="k1">خارق 1 (Super 1)</option>
@@ -394,40 +395,40 @@
 
                     <div class="input-group">
                         <label class="input-label"><i class="fa-solid fa-users"></i> عدد الجنود المطلوبة</label>
-                        <input type="number" id="troopCount" placeholder="مثال: 5000" value="1000" oninput="calculateAll()">
+                        <input type="number" id="troopCount" placeholder="مثال: 9729" value="9729" oninput="calculateAll()">
                     </div>
 
                     <div class="input-group">
                         <label class="input-label">نسبة الخصم (%)</label>
-                        <input type="number" id="eventDiscount" placeholder="مثال: 40" value="20" oninput="clearDiscButtons()">
+                        <input type="number" id="eventDiscount" placeholder="مثال: 20" value="20" oninput="clearDiscButtons()">
                     </div>
                 </div>
 
-                <h3 style="font-size: 0.95rem; color: var(--accent-color); margin: 15px 0 10px;">تكلفة الجندي الواحد (تتعدل تلقائياً ويمكنك تعديلها يدوياً):</h3>
+                <h3 style="font-size: 0.95rem; color: var(--accent-color); margin: 15px 0 10px;">تكلفة الجندي الواحد (معدلة تلقائياً حسب بيانات الصور ويمكنك تغييرها):</h3>
                 <div class="grid-inputs">
                     <div class="input-group">
                         <label class="input-label"><i class="fa-regular fa-clock"></i> الوقت (بالساعات)</label>
-                        <input type="number" id="unitHours" value="0.08" step="0.001" oninput="calculateAll()">
+                        <input type="number" id="unitHours" value="0.00695" step="0.00001" oninput="calculateAll()">
                     </div>
                     <div class="input-group">
                         <label class="input-label"><img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح"> قمح</label>
-                        <input type="number" id="unitWheat" value="800" oninput="calculateAll()">
+                        <input type="number" id="unitWheat" value="966" oninput="calculateAll()">
                     </div>
                     <div class="input-group">
                         <label class="input-label"><img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب"> خشب</label>
-                        <input type="number" id="unitWood" value="800" oninput="calculateAll()">
+                        <input type="number" id="unitWood" value="483" oninput="calculateAll()">
                     </div>
                     <div class="input-group">
                         <label class="input-label"><img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد"> حديد</label>
-                        <input type="number" id="unitIron" value="160" oninput="calculateAll()">
+                        <input type="number" id="unitIron" value="123" oninput="calculateAll()">
                     </div>
                     <div class="input-group">
                         <label class="input-label"><img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة"> فضة</label>
-                        <input type="number" id="unitSilver" value="40" oninput="calculateAll()">
+                        <input type="number" id="unitSilver" value="29" oninput="calculateAll()">
                     </div>
                     <div class="input-group">
                         <label class="input-label"><img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور"> بلور</label>
-                        <input type="number" id="unitCrystal" value="10" oninput="calculateAll()">
+                        <input type="number" id="unitCrystal" value="20" oninput="calculateAll()">
                     </div>
                     <div class="input-group" id="meteorInputGroup">
                         <label class="input-label"><img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك"> نيزك</label>
@@ -551,22 +552,23 @@
     </div>
 
     <script>
+        // القيم مبنية بدقة طبقاً للصور التي تم إرسالها من اللعبة
         const troopPresetData = {
-            "1":  { hours: 0.002, wheat: 20,   wood: 20,   iron: 0,   silver: 0,  crystal: 0, meteor: 0 },
-            "2":  { hours: 0.005, wheat: 50,   wood: 50,   iron: 0,   silver: 0,  crystal: 0, meteor: 0 },
-            "3":  { hours: 0.010, wheat: 100,  wood: 100,  iron: 10,  silver: 0,  crystal: 0, meteor: 0 },
-            "4":  { hours: 0.018, wheat: 180,  wood: 180,  iron: 25,  silver: 0,  crystal: 0, meteor: 0 },
-            "5":  { hours: 0.025, wheat: 250,  wood: 250,  iron: 45,  silver: 5,  crystal: 0, meteor: 0 },
-            "6":  { hours: 0.035, wheat: 350,  wood: 350,  iron: 70,  silver: 12, crystal: 0, meteor: 0 },
-            "7":  { hours: 0.045, wheat: 450,  wood: 450,  iron: 95,  silver: 20, crystal: 0, meteor: 0 },
-            "8":  { hours: 0.055, wheat: 550,  wood: 550,  iron: 120, silver: 30, crystal: 0, meteor: 0 },
-            "9":  { hours: 0.065, wheat: 650,  wood: 650,  iron: 140, silver: 40, crystal: 2, meteor: 0 },
-            "10": { hours: 0.075, wheat: 750,  wood: 750,  iron: 160, silver: 50, crystal: 5, meteor: 1 },
-            "11": { hours: 0.085, wheat: 850,  wood: 850,  iron: 180, silver: 60, crystal: 8, meteor: 2 },
-            "12": { hours: 0.095, wheat: 1000, wood: 1000, iron: 200, silver: 75, crystal: 12, meteor: 3 },
-            "k1": { hours: 0.120, wheat: 1300, wood: 1300, iron: 260, silver: 100, crystal: 18, meteor: 4 },
-            "k2": { hours: 0.150, wheat: 1600, wood: 1600, iron: 320, silver: 130, crystal: 25, meteor: 5 },
-            "k3": { hours: 0.180, wheat: 2000, wood: 2000, iron: 400, silver: 170, crystal: 35, meteor: 6 }
+            "2":    { hours: 0.00104, wheat: 164, wood: 0,   iron: 5,   silver: 0,  crystal: 0, meteor: 0 },
+            "5":    { hours: 0.00151, wheat: 165, wood: 70,  iron: 10,  silver: 0,  crystal: 0, meteor: 0 },
+            "6":    { hours: 0.00185, wheat: 329, wood: 0,   iron: 20,  silver: 0,  crystal: 0, meteor: 0 },
+            "7":    { hours: 0.00232, wheat: 391, wood: 0,   iron: 30,  silver: 3,  crystal: 0, meteor: 0 },
+            "8":    { hours: 0.00278, wheat: 432, wood: 100, iron: 40,  silver: 5,  crystal: 0, meteor: 0 },
+            "9":    { hours: 0.00336, wheat: 504, wood: 195, iron: 50,  silver: 8,  crystal: 0, meteor: 0 },
+            "10_1": { hours: 0.000463, wheat: 60,  wood: 0,   iron: 0,   silver: 0,  crystal: 0, meteor: 0 }, // جندي المشاة
+            "10_2": { hours: 0.000579, wheat: 100, wood: 0,   iron: 0,   silver: 0,  crystal: 0, meteor: 0 }, // جندي الحربة
+            "10_3": { hours: 0.000741, wheat: 120, wood: 30,  iron: 0,   silver: 0,  crystal: 0, meteor: 0 }, // رماح
+            "10_4": { hours: 0.00417,  wheat: 617, wood: 288, iron: 69,  silver: 10, crystal: 0, meteor: 1 }, // مدرع
+            "11":   { hours: 0.00510,  wheat: 771, wood: 391, iron: 98,  silver: 20, crystal: 0, meteor: 2 },
+            "12":   { hours: 0.00695,  wheat: 966, wood: 483, iron: 123, silver: 29, crystal: 20, meteor: 3 },
+            "k1":   { hours: 0.00850,  wheat: 1200, wood: 600, iron: 160, silver: 40, crystal: 30, meteor: 4 },
+            "k2":   { hours: 0.01050,  wheat: 1500, wood: 750, iron: 200, silver: 55, crystal: 45, meteor: 5 },
+            "k3":   { hours: 0.01300,  wheat: 1800, wood: 900, iron: 250, silver: 75, crystal: 60, meteor: 6 }
         };
 
         function switchPage(pageId, btn) {
@@ -604,7 +606,7 @@
             const meteorInputGroup = document.getElementById('meteorInputGroup');
             const meteorResultRow = document.getElementById('meteorResultRow');
 
-            if(type === 'armored') {
+            if(type === 'armored' || preset.meteor > 0) {
                 meteorInputGroup.style.display = 'flex';
                 meteorResultRow.style.display = 'flex';
                 document.getElementById('unitMeteor').value = preset.meteor > 0 ? preset.meteor : 2;
@@ -668,7 +670,7 @@
             document.getElementById('silverComparison').innerHTML = `${silverImg} ${formatNumber(totSilver * (1 - discount))} / ${formatNumber(totSilver)}`;
             document.getElementById('crystalComparison').innerHTML = `${crystalImg} ${formatNumber(totCrystal * (1 - discount))} / ${formatNumber(totCrystal)}`;
 
-            if(type === 'armored') {
+            if(type === 'armored' || unitMeteor > 0) {
                 document.getElementById('meteorComparison').innerHTML = `${meteorImg} ${formatNumber(totMeteor * (1 - discount))} / ${formatNumber(totMeteor)}`;
             }
         }
