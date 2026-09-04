@@ -3,18 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة انتقام السلاطين الاحترافية | Omar Rekha</title>
-    <!-- خط Cairo وأيقونات FontAwesome -->
+    <title>حاسبة انتقام السلاطين الشاملة | المطورة v2.0</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
         :root {
-            --bg-color: #161b26;
-            --text-color: #e2e8f0;
-            --accent-color: #00d2ff;
-            --shadow-dark: #0e121a;
-            --shadow-light: #1e2432;
+            --bg-color: #0d1117;
+            --card-bg: rgba(22, 27, 34, 0.85);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-gold: #f1c40f;
+            --accent-gold-dark: #d4ac0d;
+            --accent-blue: #3498db;
+            --accent-green: #2ecc71;
+            --text-main: #f0f6fc;
+            --text-sub: #8b949e;
+            --input-bg: #161b22;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
 
         * {
@@ -26,677 +29,469 @@
 
         body {
             background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(241, 196, 15, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(52, 152, 219, 0.05) 0%, transparent 20%);
             min-height: 100vh;
+            padding: 20px 10px;
         }
 
         .container {
-            width: 100%;
-            max-width: 950px;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         header {
             text-align: center;
-            padding: 25px;
             margin-bottom: 25px;
-            border-radius: 20px;
-            background: var(--bg-color);
-            box-shadow: 9px 9px 18px var(--shadow-dark), -9px -9px 18px var(--shadow-light);
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
         }
 
         header h1 {
-            color: var(--accent-color);
+            color: var(--accent-gold);
             font-size: 1.8rem;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             font-weight: 800;
+        }
+
+        header p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
         }
 
         .nav-tabs {
             display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            flex-wrap: wrap;
         }
 
-        .nav-btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 15px;
-            background: var(--bg-color);
-            color: var(--text-color);
-            font-size: 1rem;
-            font-weight: 700;
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-sub);
+            padding: 10px 20px;
+            border-radius: 12px;
             cursor: pointer;
-            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+            font-weight: 700;
             transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .nav-btn.active {
-            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-            color: var(--accent-color);
-            border: 1px solid rgba(0, 210, 255, 0.2);
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent-gold);
+            color: #111;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
         }
 
-        .page-content {
+        .tab-content {
             display: none;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
         }
 
-        .page-content.active {
+        .tab-content.active {
             display: block;
         }
 
-        .card {
-            background: var(--bg-color);
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 9px 9px 18px var(--shadow-dark), -9px -9px 18px var(--shadow-light);
-            margin-bottom: 30px;
-        }
-
-        .card h2 {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            color: var(--accent-color);
-            border-bottom: 2px solid var(--shadow-dark);
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .discount-presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .disc-btn {
-            flex: 1;
-            min-width: 60px;
-            padding: 8px 12px;
-            border: none;
-            border-radius: 10px;
-            background: var(--bg-color);
-            color: #94a3b8;
-            font-weight: bold;
-            font-size: 0.9rem;
-            cursor: pointer;
-            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
-            transition: all 0.2s ease;
-        }
-
-        .disc-btn.active, .disc-btn:active {
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-            color: var(--accent-color);
-        }
-
-        .grid-inputs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
+        .form-group {
             margin-bottom: 20px;
         }
 
-        .input-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .input-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
+        .form-group label {
+            display: block;
             margin-bottom: 8px;
-            color: #94a3b8;
+            color: var(--accent-gold);
+            font-weight: 600;
         }
 
-        .res-img {
-            width: 24px;
-            height: 24px;
-            object-fit: contain;
-        }
-
-        input, select {
-            background: var(--bg-color);
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            color: #fff;
-            outline: none;
-            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        select {
-            cursor: pointer;
-            text-align-last: center;
-        }
-
-        input:focus, select:focus {
-            box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light), 0 0 5px var(--accent-color);
-        }
-
-        .action-btn {
+        select, input {
             width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: var(--bg-color);
-            color: var(--accent-color);
-            font-weight: bold;
+            padding: 12px 15px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: #fff;
             font-size: 1rem;
-            cursor: pointer;
-            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-            transition: all 0.2s ease;
+            outline: none;
+            transition: border-color 0.3s;
         }
 
-        .action-btn:active {
-            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-            color: #fff;
+        select:focus, input:focus {
+            border-color: var(--accent-gold);
         }
 
-        .result-box {
-            margin-top: 20px;
-            padding: 15px;
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .results-box {
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 12px;
-            background: var(--bg-color);
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+            padding: 20px;
+            border: 1px solid rgba(241, 196, 15, 0.2);
         }
 
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px dashed var(--shadow-light);
-            font-size: 0.95rem;
+        .results-header {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
         }
 
-        .result-row:last-child {
-            border-bottom: none;
+        .res-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
         }
 
-        .res-val {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .highlight {
-            color: #38bdf8;
-            font-weight: bold;
-        }
-
-        .saving {
-            color: #4ade80;
-            font-weight: bold;
-        }
-
-        .meteor-row {
-            display: none;
-        }
-
-        .dev-card {
+        .res-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 8px;
             text-align: center;
-            padding: 35px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .dev-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            background: var(--bg-color);
-            box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: var(--accent-color);
-        }
-
-        .dev-name {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: #fff;
+        .res-card .label {
+            font-size: 0.85rem;
+            color: var(--text-sub);
             margin-bottom: 5px;
         }
 
-        .dev-title {
-            font-size: 0.95rem;
-            color: #94a3b8;
-            margin-bottom: 30px;
-        }
-
-        .social-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 16px;
-            border-radius: 15px;
-            background: var(--bg-color);
-            color: var(--text-color);
-            text-decoration: none;
+        .res-card .value {
+            font-size: 1.1rem;
             font-weight: 700;
-            font-size: 1rem;
-            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-            transition: all 0.3s ease;
+            color: var(--accent-green);
         }
 
-        .social-btn:hover, .social-btn:active {
-            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-            color: var(--accent-color);
+        .res-card.time-card .value {
+            color: var(--accent-blue);
         }
 
-        .social-btn i { font-size: 1.4rem; }
-        .btn-whatsapp i { color: #25D366; }
-        .btn-instagram i { color: #E1306C; }
-        .btn-telegram i { color: #0088cc; }
-        .btn-facebook i { color: #1877F2; }
+        .res-card.gold-card .value {
+            color: var(--accent-gold);
+        }
+
+        .speedup-breakdown {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
 
         footer {
-            margin-top: auto;
-            padding: 20px;
             text-align: center;
-            font-size: 0.9rem;
-            color: #64748b;
-        }
-
-        footer span {
-            color: var(--accent-color);
-            font-weight: 700;
+            margin-top: 30px;
+            color: var(--text-sub);
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>حاسبة انتقام السلاطين الشاملة</h1>
-            <p>اختر نوع الجندي ومستواه، واحسب الموارد والنيزك والتساريع بالملّي</p>
-        </header>
+<div class="container">
+    <header>
+        <h1>⚔️ حاسبة انتقام السلاطين الشاملة v2.0</h1>
+        <p>حساب دقيق لترقيات المشاة الخارقة، تصنيع درع الذئب، وتسريعات التدريب</p>
+    </header>
 
-        <div class="nav-tabs">
-            <button class="nav-btn active" onclick="switchPage('main', this)">
-                <i class="fa-solid fa-calculator"></i> الحاسبة
-            </button>
-            <button class="nav-btn" onclick="switchPage('developer', this)">
-                <i class="fa-solid fa-code"></i> المطور
-            </button>
-        </div>
-
-        <div id="main" class="page-content active">
-            
-            <div class="card">
-                <h2><i class="fa-solid fa-helmet-safety"></i> 1. تحديد الجيش والحدث والموارد</h2>
-                
-                <div class="input-group" style="margin-bottom: 15px;">
-                    <label class="input-label">نسبة خصم الحدث:</label>
-                    <div class="discount-presets">
-                        <button class="disc-btn" onclick="setDiscount(0, this)">0%</button>
-                        <button class="disc-btn" onclick="setDiscount(10, this)">10%</button>
-                        <button class="disc-btn" onclick="setDiscount(15, this)">15%</button>
-                        <button class="disc-btn active" onclick="setDiscount(20, this)">20%</button>
-                        <button class="disc-btn" onclick="setDiscount(25, this)">25%</button>
-                        <button class="disc-btn" onclick="setDiscount(30, this)">30%</button>
-                        <button class="disc-btn" onclick="setDiscount(40, this)">40%</button>
-                    </div>
-                </div>
-
-                <div class="grid-inputs">
-                    <div class="input-group">
-                        <label class="input-label"><i class="fa-solid fa-shield-cat"></i> نوع الجندي</label>
-                        <select id="troopType" onchange="onTierOrTypeChange()">
-                            <option value="infantry">مشاة</option>
-                            <option value="cavalry">فرسان</option>
-                            <option value="archers">رماة</option>
-                            <option value="siege">عربات / محاصرة</option>
-                            <option value="armored" selected>مدرعين (يحتاج نيزك)</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label"><i class="fa-solid fa-layer-group"></i> مستوى الجندي (Tier)</label>
-                        <select id="troopTier" onchange="onTierOrTypeChange()">
-                            <option value="2">مستوى 2 (T2)</option>
-                            <option value="5">مستوى 5 (T5)</option>
-                            <option value="6">مستوى 6 (T6)</option>
-                            <option value="7">مستوى 7 (T7)</option>
-                            <option value="8">مستوى 8 (T8)</option>
-                            <option value="9">مستوى 9 (T9)</option>
-                            <option value="10_1">T10 - فرعي 1 (جندي المشاة)</option>
-                            <option value="10_2">T10 - فرعي 2 (جندي الحربة)</option>
-                            <option value="10_3">T10 - فرعي 3 (رماح)</option>
-                            <option value="10_4">T10 - فرعي 4 (مدرع نيزك)</option>
-                            <option value="11">مستوى 11 (T11)</option>
-                            <option value="12" selected>مستوى 12 (T12)</option>
-                            <option value="k1">خارق 1 (Super 1)</option>
-                            <option value="k2">خارق 2 (Super 2)</option>
-                            <option value="k3">خارق 3 (Super 3)</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label"><i class="fa-solid fa-users"></i> عدد الجنود المطلوبة</label>
-                        <input type="number" id="troopCount" placeholder="مثال: 9729" value="9729" oninput="calculateAll()">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label">نسبة الخصم (%)</label>
-                        <input type="number" id="eventDiscount" placeholder="مثال: 20" value="20" oninput="clearDiscButtons()">
-                    </div>
-                </div>
-
-                <h3 style="font-size: 0.95rem; color: var(--accent-color); margin: 15px 0 10px;">تكلفة الجندي الواحد (معدلة تلقائياً حسب بيانات الصور ويمكنك تغييرها):</h3>
-                <div class="grid-inputs">
-                    <div class="input-group">
-                        <label class="input-label"><i class="fa-regular fa-clock"></i> الوقت (بالساعات)</label>
-                        <input type="number" id="unitHours" value="0.00695" step="0.00001" oninput="calculateAll()">
-                    </div>
-                    <div class="input-group">
-                        <label class="input-label"><img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح"> قمح</label>
-                        <input type="number" id="unitWheat" value="966" oninput="calculateAll()">
-                    </div>
-                    <div class="input-group">
-                        <label class="input-label"><img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب"> خشب</label>
-                        <input type="number" id="unitWood" value="483" oninput="calculateAll()">
-                    </div>
-                    <div class="input-group">
-                        <label class="input-label"><img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد"> حديد</label>
-                        <input type="number" id="unitIron" value="123" oninput="calculateAll()">
-                    </div>
-                    <div class="input-group">
-                        <label class="input-label"><img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة"> فضة</label>
-                        <input type="number" id="unitSilver" value="29" oninput="calculateAll()">
-                    </div>
-                    <div class="input-group">
-                        <label class="input-label"><img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور"> بلور</label>
-                        <input type="number" id="unitCrystal" value="20" oninput="calculateAll()">
-                    </div>
-                    <div class="input-group" id="meteorInputGroup">
-                        <label class="input-label"><img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك"> نيزك</label>
-                        <input type="number" id="unitMeteor" value="2" oninput="calculateAll()">
-                    </div>
-                </div>
-
-                <button class="action-btn" onclick="calculateAll()">احسب النتيجة بالكامل</button>
-
-                <div class="result-box">
-                    <div class="result-row">
-                        <span>إجمالي وقت التدريب (من غير حدث):</span>
-                        <span class="highlight" id="timeNoEvent">0 يوم و 0 ساعة</span>
-                    </div>
-                    <div class="result-row">
-                        <span>إجمالي وقت التدريب (في الحدث):</span>
-                        <span class="highlight" id="timeWithEvent">0 يوم و 0 ساعة</span>
-                    </div>
-                    <div class="result-row">
-                        <span>الوقت المتوفر من التساريع:</span>
-                        <span class="saving" id="timeSaved">0 يوم و 0 ساعة</span>
-                    </div>
-                    <div class="result-row meteor-row" id="meteorResultRow">
-                        <span>النيزك المطلوب (في الحدث / الأصلي):</span>
-                        <span class="res-val highlight" id="meteorComparison">
-                            <img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك"> 0 / 0
-                        </span>
-                    </div>
-                    <div class="result-row">
-                        <span>إجمالي القمح (في الحدث / الأصلي):</span>
-                        <span class="res-val" id="wheatComparison">
-                            <img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح"> 0 / 0
-                        </span>
-                    </div>
-                    <div class="result-row">
-                        <span>إجمالي الخشب (في الحدث / الأصلي):</span>
-                        <span class="res-val" id="woodComparison">
-                            <img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب"> 0 / 0
-                        </span>
-                    </div>
-                    <div class="result-row">
-                        <span>إجمالي الحديد (في الحدث / الأصلي):</span>
-                        <span class="res-val" id="ironComparison">
-                            <img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد"> 0 / 0
-                        </span>
-                    </div>
-                    <div class="result-row">
-                        <span>إجمالي الفضة (في الحدث / الأصلي):</span>
-                        <span class="res-val" id="silverComparison">
-                            <img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة"> 0 / 0
-                        </span>
-                    </div>
-                    <div class="result-row">
-                        <span>إجمالي البلور (في الحدث / الأصلي):</span>
-                        <span class="res-val" id="crystalComparison">
-                            <img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور"> 0 / 0
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2><i class="fa-solid fa-bag-shopping"></i> 2. حاسبة تساريع الشنطة</h2>
-                <div class="grid-inputs">
-                    <div class="input-group"><label class="input-label">1 دقيقة</label><input type="number" class="sp-in" data-mins="1" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">5 دقائق</label><input type="number" class="sp-in" data-mins="5" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">15 دقيقة</label><input type="number" class="sp-in" data-mins="15" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">30 دقيقة</label><input type="number" class="sp-in" data-mins="30" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">1 ساعة</label><input type="number" class="sp-in" data-mins="60" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">3 ساعات</label><input type="number" class="sp-in" data-mins="180" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">8 ساعات</label><input type="number" class="sp-in" data-mins="480" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">15 ساعة</label><input type="number" class="sp-in" data-mins="900" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">1 يوم</label><input type="number" class="sp-in" data-mins="1440" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">3 أيام</label><input type="number" class="sp-in" data-mins="4320" value="0" oninput="calculateBagSpeedups()"></div>
-                    <div class="input-group"><label class="input-label">7 أيام</label><input type="number" class="sp-in" data-mins="10080" value="0" oninput="calculateBagSpeedups()"></div>
-                </div>
-                <button class="action-btn" onclick="calculateBagSpeedups()">جمّع تساريع الشنطة</button>
-
-                <div class="result-box">
-                    <div class="result-row">
-                        <span>كل الوقت اللي معاك:</span>
-                        <span class="highlight" id="totalBagTime">0 يوم، 0 ساعة، 0 دقيقة</span>
-                    </div>
-                    <div class="result-row">
-                        <span>صافي الأيام بالتحديد:</span>
-                        <span class="saving" id="totalBagDays">0.00 يوم</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div id="developer" class="page-content">
-            <div class="card dev-card">
-                <div class="dev-avatar">
-                    <i class="fa-solid fa-user-gear"></i>
-                </div>
-                <div class="dev-name">Omar Rekha</div>
-                <div class="dev-title">مطور الموقع ومظبط الخدمات الرقمية</div>
-
-                <div class="social-links">
-                    <a href="https://wa.me/201028209205" target="_blank" class="social-btn btn-whatsapp">
-                        <i class="fa-brands fa-whatsapp"></i> واتساب
-                    </a>
-                    <a href="https://t.me/G1B0H6J" target="_blank" class="social-btn btn-telegram">
-                        <i class="fa-brands fa-telegram"></i> تليجرام
-                    </a>
-                    <a href="https://www.instagram.com/4makomar?igsi=MTU3ZGl5bW5hYjgybA==" target="_blank" class="social-btn btn-instagram">
-                        <i class="fa-brands fa-instagram"></i> انستجرام
-                    </a>
-                    <a href="https://www.facebook.com/share/1BmRFtkJiu/" target="_blank" class="social-btn btn-facebook">
-                        <i class="fa-brands fa-facebook"></i> فيسبوك
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <footer>
-            All Rights Reserved to <span>Omar Rekha</span> © 2026
-        </footer>
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('troops')">🛡️ القوات والترقيات</button>
+        <button class="tab-btn" onclick="switchTab('armor')">⚔️ تصنيع درع الذئب</button>
+        <button class="tab-btn" onclick="switchTab('speedups')">⏱️ حاسبة التسريعات</button>
     </div>
 
-    <script>
-        // القيم مبنية بدقة طبقاً للصور التي تم إرسالها من اللعبة
-        const troopPresetData = {
-            "2":    { hours: 0.00104, wheat: 164, wood: 0,   iron: 5,   silver: 0,  crystal: 0, meteor: 0 },
-            "5":    { hours: 0.00151, wheat: 165, wood: 70,  iron: 10,  silver: 0,  crystal: 0, meteor: 0 },
-            "6":    { hours: 0.00185, wheat: 329, wood: 0,   iron: 20,  silver: 0,  crystal: 0, meteor: 0 },
-            "7":    { hours: 0.00232, wheat: 391, wood: 0,   iron: 30,  silver: 3,  crystal: 0, meteor: 0 },
-            "8":    { hours: 0.00278, wheat: 432, wood: 100, iron: 40,  silver: 5,  crystal: 0, meteor: 0 },
-            "9":    { hours: 0.00336, wheat: 504, wood: 195, iron: 50,  silver: 8,  crystal: 0, meteor: 0 },
-            "10_1": { hours: 0.000463, wheat: 60,  wood: 0,   iron: 0,   silver: 0,  crystal: 0, meteor: 0 }, // جندي المشاة
-            "10_2": { hours: 0.000579, wheat: 100, wood: 0,   iron: 0,   silver: 0,  crystal: 0, meteor: 0 }, // جندي الحربة
-            "10_3": { hours: 0.000741, wheat: 120, wood: 30,  iron: 0,   silver: 0,  crystal: 0, meteor: 0 }, // رماح
-            "10_4": { hours: 0.00417,  wheat: 617, wood: 288, iron: 69,  silver: 10, crystal: 0, meteor: 1 }, // مدرع
-            "11":   { hours: 0.00510,  wheat: 771, wood: 391, iron: 98,  silver: 20, crystal: 0, meteor: 2 },
-            "12":   { hours: 0.00695,  wheat: 966, wood: 483, iron: 123, silver: 29, crystal: 20, meteor: 3 },
-            "k1":   { hours: 0.00850,  wheat: 1200, wood: 600, iron: 160, silver: 40, crystal: 30, meteor: 4 },
-            "k2":   { hours: 0.01050,  wheat: 1500, wood: 750, iron: 200, silver: 55, crystal: 45, meteor: 5 },
-            "k3":   { hours: 0.01300,  wheat: 1800, wood: 900, iron: 250, silver: 75, crystal: 60, meteor: 6 }
-        };
+    <!-- Tab 1: Troops & Upgrades -->
+    <div id="tab-troops" class="tab-content active">
+        <div class="form-group">
+            <label>اختر نوع الوحدة / الترقية:</label>
+            <select id="troop-type" onchange="calculateTroops()">
+                <option value="spear">حامل الرمح الخارق (Super Spear Carrier)</option>
+                <option value="guard">حارس السلطان الخارق (Super Sultan Guard)</option>
+            </select>
+        </div>
 
-        function switchPage(pageId, btn) {
-            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        <div class="grid-2">
+            <div class="form-group">
+                <label>العدد المطلوب تدريبه / ترقيته:</label>
+                <input type="number" id="troop-count" value="10142" min="1" oninput="calculateTroops()">
+            </div>
+            <div class="form-group">
+                <label>نسبة تسريع التدريب الكلية (%):</label>
+                <input type="number" id="troop-buff" value="0" min="0" placeholder="مثال: 150%" oninput="calculateTroops()">
+            </div>
+        </div>
 
-            document.getElementById(pageId).classList.add('active');
-            btn.classList.add('active');
+        <div class="results-box">
+            <div class="results-header">📊 نتائج حساب القوات</div>
+            <div class="res-grid">
+                <div class="res-card">
+                    <div class="label">🌾 القمح</div>
+                    <div class="value" id="res-wheat">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">🪵 الخشب</div>
+                    <div class="value" id="res-wood">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">⛏️ الحديد</div>
+                    <div class="value" id="res-iron">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">🪙 الفضة</div>
+                    <div class="value" id="res-silver">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">💎 البلور</div>
+                    <div class="value" id="res-crystal">0</div>
+                </div>
+                <div class="res-card time-card">
+                    <div class="label">⏱️ الوقت الإجمالي</div>
+                    <div class="value" id="res-time">0د 0س</div>
+                </div>
+            </div>
+            <div class="speedup-breakdown" id="troop-time-details">
+                تحليل الوقت والتسريعات المطلوبة...
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Wolf Armor Crafting -->
+    <div id="tab-armor" class="tab-content">
+        <div class="form-group">
+            <label>العنصر المراد تصنيعه:</label>
+            <select id="armor-type" disabled>
+                <option value="wolf_armor">درع حرس الذئب (ترقية حارس السلطان إلى حارس الذئب الملكي)</option>
+            </select>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>الكمية المراد تصنيعها:</label>
+                <input type="number" id="armor-count" value="200000" min="1" oninput="calculateArmor()">
+            </div>
+            <div class="form-group">
+                <label>نسبة تسريع التصنيع (%):</label>
+                <input type="number" id="armor-buff" value="0" min="0" placeholder="0%" oninput="calculateArmor()">
+            </div>
+        </div>
+
+        <div class="results-box">
+            <div class="results-header">⚒️ نتائج تصنيع الدروع</div>
+            <div class="res-grid">
+                <div class="res-card gold-card">
+                    <div class="label">🏅 شارات/مواد الترقية المطلوبة</div>
+                    <div class="value" id="armor-mats">0</div>
+                </div>
+                <div class="res-card time-card">
+                    <div class="label">⏱️ الوقت الإجمالي للصنع</div>
+                    <div class="value" id="armor-time">0د 0س</div>
+                </div>
+            </div>
+            <div class="speedup-breakdown" id="armor-time-details">
+                تحليل التسريعات المطلوبة للتصنيع...
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: Speedups Converter -->
+    <div id="tab-speedups" class="tab-content">
+        <div class="form-group">
+            <label>أدخل الوقت المتبقي بالثواني أو بالساعات والأيام:</label>
+            <div class="grid-2">
+                <input type="number" id="sp-days" placeholder="أيام" value="0" oninput="calcSpeedups()">
+                <input type="number" id="sp-hours" placeholder="ساعات" value="40" oninput="calcSpeedups()">
+            </div>
+        </div>
+
+        <div class="results-box">
+            <div class="results-header">⚡ أوراق التسريع المطلوبة لتغطية الوقت</div>
+            <div class="res-grid">
+                <div class="res-card">
+                    <div class="label">بطاقات 24 ساعة</div>
+                    <div class="value" id="sp-24h">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">بطاقات 8 ساعات</div>
+                    <div class="value" id="sp-8h">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">بطاقات 3 ساعات</div>
+                    <div class="value" id="sp-3h">0</div>
+                </div>
+                <div class="res-card">
+                    <div class="label">بطاقات 1 ساعة</div>
+                    <div class="value" id="sp-1h">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>تم التطوير والضبط وفقاً للقيم المستخرجة من شاشات اللعبة الحقيقية | © 2026</p>
+    </footer>
+</div>
+
+<script>
+    const troopData = {
+        spear: {
+            name: "حامل الرمح الخارق",
+            secPerUnit: 145753 / 10142,
+            wheatPerUnit: 7600000 / 10142,
+            woodPerUnit: 3800000 / 10142,
+            ironPerUnit: 950900 / 10142,
+            silverPerUnit: 188500 / 10142,
+            crystalPerUnit: 0
+        },
+        guard: {
+            name: "حارس السلطان الخارق",
+            secPerUnit: 198754 / 10142,
+            wheatPerUnit: 9600000 / 10142,
+            woodPerUnit: 4800000 / 10142,
+            ironPerUnit: 1200000 / 10142,
+            silverPerUnit: 282800 / 10142,
+            crystalPerUnit: 181700 / 10142
         }
+    };
 
-        function setDiscount(val, btnElement) {
-            document.getElementById('eventDiscount').value = val;
-            document.querySelectorAll('.disc-btn').forEach(b => b.classList.remove('active'));
-            if(btnElement) btnElement.classList.add('active');
-            calculateAll();
-        }
+    const armorData = {
+        secPerUnit: 837111 / 200000,
+        matsPerUnit: 1600000 / 200000
+    };
 
-        function clearDiscButtons() {
-            document.querySelectorAll('.disc-btn').forEach(b => b.classList.remove('active'));
-            calculateAll();
-        }
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        event.target.classList.add('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+    }
 
-        function onTierOrTypeChange() {
-            const type = document.getElementById('troopType').value;
-            const tier = document.getElementById('troopTier').value;
-            const preset = troopPresetData[tier] || troopPresetData["12"];
+    function formatNumber(num) {
+        if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+        return Math.round(num).toLocaleString('ar-EG');
+    }
 
-            document.getElementById('unitHours').value = preset.hours;
-            document.getElementById('unitWheat').value = preset.wheat;
-            document.getElementById('unitWood').value = preset.wood;
-            document.getElementById('unitIron').value = preset.iron;
-            document.getElementById('unitSilver').value = preset.silver;
-            document.getElementById('unitCrystal').value = preset.crystal;
+    function formatTime(totalSec) {
+        const d = Math.floor(totalSec / 86400);
+        const h = Math.floor((totalSec % 86400) / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = Math.floor(totalSec % 60);
 
-            const meteorInputGroup = document.getElementById('meteorInputGroup');
-            const meteorResultRow = document.getElementById('meteorResultRow');
+        let res = "";
+        if (d > 0) res += d + "يوم ";
+        if (h > 0 || d > 0) res += h + "س ";
+        res += m + "د " + s + "ث";
+        return res;
+    }
 
-            if(type === 'armored' || preset.meteor > 0) {
-                meteorInputGroup.style.display = 'flex';
-                meteorResultRow.style.display = 'flex';
-                document.getElementById('unitMeteor').value = preset.meteor > 0 ? preset.meteor : 2;
-            } else {
-                meteorInputGroup.style.display = 'none';
-                meteorResultRow.style.display = 'none';
-                document.getElementById('unitMeteor').value = 0;
-            }
+    function calculateTroops() {
+        const type = document.getElementById('troop-type').value;
+        const count = parseFloat(document.getElementById('troop-count').value) || 0;
+        const buff = parseFloat(document.getElementById('troop-buff').value) || 0;
 
-            calculateAll();
-        }
+        const data = troopData[type];
+        
+        const wheat = data.wheatPerUnit * count;
+        const wood = data.woodPerUnit * count;
+        const iron = data.ironPerUnit * count;
+        const silver = data.silverPerUnit * count;
+        const crystal = data.crystalPerUnit * count;
 
-        function formatTime(totalHours) {
-            const days = Math.floor(totalHours / 24);
-            const hours = Math.round(totalHours % 24);
-            return `${days} يوم و ${hours} ساعة`;
-        }
+        let baseSec = data.secPerUnit * count;
+        let actualSec = baseSec / (1 + (buff / 100));
 
-        function formatNumber(num) {
-            return new Intl.NumberFormat('en-US').format(Math.round(num));
-        }
+        document.getElementById('res-wheat').innerText = formatNumber(wheat);
+        document.getElementById('res-wood').innerText = formatNumber(wood);
+        document.getElementById('res-iron').innerText = formatNumber(iron);
+        document.getElementById('res-silver').innerText = formatNumber(silver);
+        document.getElementById('res-crystal').innerText = formatNumber(crystal);
+        document.getElementById('res-time').innerText = formatTime(actualSec);
 
-        function calculateAll() {
-            const troops = parseFloat(document.getElementById('troopCount').value) || 0;
-            const discount = (parseFloat(document.getElementById('eventDiscount').value) || 0) / 100;
-            const type = document.getElementById('troopType').value;
+        const hours = (actualSec / 3600).toFixed(1);
+        const d24 = Math.floor(actualSec / 86400);
+        const h8 = Math.floor((actualSec % 86400) / 28800);
+        document.getElementById('troop-time-details').innerHTML = 
+            `📌 <strong>تفاصيل الوقت والتسريعات:</strong><br>` +
+            `إجمالي الساعات المطلوب: <strong>${hours} ساعة</strong><br>` +
+            `تغطية التسريع المقترحة: <strong>${d24} بطاقة (24 ساعة)</strong> + <strong>${h8} بطاقات (8 ساعات)</strong>.`;
+    }
 
-            const unitHours = parseFloat(document.getElementById('unitHours').value) || 0;
-            const unitWheat = parseFloat(document.getElementById('unitWheat').value) || 0;
-            const unitWood = parseFloat(document.getElementById('unitWood').value) || 0;
-            const unitIron = parseFloat(document.getElementById('unitIron').value) || 0;
-            const unitSilver = parseFloat(document.getElementById('unitSilver').value) || 0;
-            const unitCrystal = parseFloat(document.getElementById('unitCrystal').value) || 0;
-            const unitMeteor = parseFloat(document.getElementById('unitMeteor').value) || 0;
+    function calculateArmor() {
+        const count = parseFloat(document.getElementById('armor-count').value) || 0;
+        const buff = parseFloat(document.getElementById('armor-buff').value) || 0;
 
-            const totalHoursNoDisc = unitHours * troops;
-            const totalHoursWithDisc = totalHoursNoDisc * (1 - discount);
-            const savedHours = totalHoursNoDisc - totalHoursWithDisc;
+        const mats = armorData.matsPerUnit * count;
+        let baseSec = armorData.secPerUnit * count;
+        let actualSec = baseSec / (1 + (buff / 100));
 
-            document.getElementById('timeNoEvent').innerText = formatTime(totalHoursNoDisc);
-            document.getElementById('timeWithEvent').innerText = formatTime(totalHoursWithDisc);
-            document.getElementById('timeSaved').innerText = formatTime(savedHours);
+        document.getElementById('armor-mats').innerText = formatNumber(mats);
+        document.getElementById('armor-time').innerText = formatTime(actualSec);
 
-            const wheatImg = `<img src="https://img.icons8.com/color/48/wheat.png" class="res-img" alt="قمح">`;
-            const woodImg = `<img src="https://img.icons8.com/color/48/wood.png" class="res-img" alt="خشب">`;
-            const ironImg = `<img src="https://img.icons8.com/color/48/iron-ore.png" class="res-img" alt="حديد">`;
-            const silverImg = `<img src="https://img.icons8.com/color/48/silver-bars.png" class="res-img" alt="فضة">`;
-            const crystalImg = `<img src="https://img.icons8.com/color/48/crystal.png" class="res-img" alt="بلور">`;
-            const meteorImg = `<img src="https://img.icons8.com/color/48/meteor.png" class="res-img" alt="نيزك">`;
+        const hours = (actualSec / 3600).toFixed(1);
+        const d24 = Math.floor(actualSec / 86400);
+        const h8 = Math.floor((actualSec % 86400) / 28800);
 
-            const totWheat = unitWheat * troops;
-            const totWood = unitWood * troops;
-            const totIron = unitIron * troops;
-            const totSilver = unitSilver * troops;
-            const totCrystal = unitCrystal * troops;
-            const totMeteor = unitMeteor * troops;
+        document.getElementById('armor-time-details').innerHTML = 
+            `📌 <strong>تفاصيل تصنيع ${count.toLocaleString('ar-EG')} قطعة:</strong><br>` +
+            `تحتاج إلى <strong>${mats.toLocaleString('ar-EG')} شارة ترقية</strong>.<br>` +
+            `إجمالي وقت التصنيع: <strong>${hours} ساعة</strong> (${d24} يوم و ${Math.floor((actualSec%86400)/3600)} ساعة).`;
+    }
 
-            document.getElementById('wheatComparison').innerHTML = `${wheatImg} ${formatNumber(totWheat * (1 - discount))} / ${formatNumber(totWheat)}`;
-            document.getElementById('woodComparison').innerHTML = `${woodImg} ${formatNumber(totWood * (1 - discount))} / ${formatNumber(totWood)}`;
-            document.getElementById('ironComparison').innerHTML = `${ironImg} ${formatNumber(totIron * (1 - discount))} / ${formatNumber(totIron)}`;
-            document.getElementById('silverComparison').innerHTML = `${silverImg} ${formatNumber(totSilver * (1 - discount))} / ${formatNumber(totSilver)}`;
-            document.getElementById('crystalComparison').innerHTML = `${crystalImg} ${formatNumber(totCrystal * (1 - discount))} / ${formatNumber(totCrystal)}`;
+    function calcSpeedups() {
+        const days = parseFloat(document.getElementById('sp-days').value) || 0;
+        const hours = parseFloat(document.getElementById('sp-hours').value) || 0;
+        
+        let totalSec = (days * 86400) + (hours * 3600);
 
-            if(type === 'armored' || unitMeteor > 0) {
-                document.getElementById('meteorComparison').innerHTML = `${meteorImg} ${formatNumber(totMeteor * (1 - discount))} / ${formatNumber(totMeteor)}`;
-            }
-        }
+        const c24 = Math.floor(totalSec / 86400);
+        totalSec %= 86400;
 
-        function calculateBagSpeedups() {
-            const inputs = document.querySelectorAll('.sp-in');
-            let totalMinutes = 0;
+        const c8 = Math.floor(totalSec / 28800);
+        totalSec %= 28800;
 
-            inputs.forEach(input => {
-                const count = parseFloat(input.value) || 0;
-                const mins = parseFloat(input.getAttribute('data-mins'));
-                totalMinutes += count * mins;
-            });
+        const c3 = Math.floor(totalSec / 10800);
+        totalSec %= 10800;
 
-            const days = Math.floor(totalMinutes / 1440);
-            const remMinsAfterDays = totalMinutes % 1440;
-            const hours = Math.floor(remMinsAfterDays / 60);
-            const mins = remMinsAfterDays % 60;
+        const c1 = Math.ceil(totalSec / 3600);
 
-            const decimalDays = (totalMinutes / 1440).toFixed(2);
+        document.getElementById('sp-24h').innerText = c24;
+        document.getElementById('sp-8h').innerText = c8;
+        document.getElementById('sp-3h').innerText = c3;
+        document.getElementById('sp-1h').innerText = c1;
+    }
 
-            document.getElementById('totalBagTime').innerText = `${days} يوم، و ${hours} ساعة، و ${mins} دقيقة`;
-            document.getElementById('totalBagDays').innerText = `${decimalDays} يوم`;
-        }
+    calculateTroops();
+    calculateArmor();
+    calcSpeedups();
+</script>
 
-        onTierOrTypeChange();
-    </script>
 </body>
 </html>
